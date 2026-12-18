@@ -1,37 +1,413 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مفاجأة حب 💗</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial;background:linear-gradient(135deg,#ffe0ef,#ff9bc8);color:#85234f;overflow-x:hidden}
-.card{position:relative;z-index:1;width:min(94%,760px);margin:6vh auto;padding:25px;background:#ffffffed;border:2px solid white;border-radius:25px;text-align:center;box-shadow:0 12px 40px #a52b6028}
-h1{color:#e83e88}input,textarea,button{font:inherit}input[type=password],textarea{width:100%;padding:14px;border:1px solid #f0a1c5;border-radius:13px;background:#fffafd;color:#702044}
-textarea{min-height:210px;resize:vertical;line-height:1.9;text-align:right}button{border:0;border-radius:13px;padding:12px 19px;margin:7px;background:#ec4d94;color:white;cursor:pointer}
-#app{display:none}#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:15px}#gallery img{width:100%;height:170px;object-fit:cover;border-radius:13px;border:3px solid white}
-#status{min-height:26px;color:#9c2b60;overflow-wrap:anywhere}.heart{position:fixed;z-index:0;bottom:-40px;animation:rise linear infinite;color:white;opacity:.7;pointer-events:none}@keyframes rise{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
-.hidden{display:none!important}.note{font-size:12px;line-height:1.7;color:#995071}
-</style></head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة من أمجد لعام 2027</title>
+    <style>
+        :root {
+            --bg-color: #ffe6eb;
+            --container-bg: rgba(255, 255, 255, 0.78);
+            --text-color: #5a2a3b;
+            --accent-color: #ff4d6d;
+            --accent-glow: rgba(255, 77, 109, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(160deg, #ffd6e0 0%, #ffe6eb 55%, #fff0f5 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        /* حاوية القلوب المتحركة 3D */
+        .hearts-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            perspective: 800px;
+        }
+
+        .heart-3d {
+            position: absolute;
+            bottom: -100px;
+            font-size: 2rem;
+            color: var(--accent-color);
+            text-shadow: 0 0 12px var(--accent-glow);
+            animation: floatHeart 6s infinite ease-in-out;
+            opacity: 0.85;
+            transform-style: preserve-3d;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotateX(0deg) rotateY(0deg) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.9;
+            }
+            80% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-115vh) rotateX(360deg) rotateY(720deg) scale(1.25);
+                opacity: 0;
+            }
+        }
+
+        .card {
+            background: var(--container-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 30px;
+            padding: 36px;
+            width: 100%;
+            max-width: 520px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 24px rgba(255, 77, 109, 0.14);
+            z-index: 2;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            margin-bottom: 24px;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        input[type="password"] {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 18px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 77, 109, 0.35);
+            background: rgba(255, 255, 255, 0.7);
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            color: white;
+            border: none;
+            padding: 14px 36px;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px var(--accent-glow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+        }
+
+        #welcome-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #welcome-screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #main-content {
+            display: none;
+            max-width: 760px;
+        }
+
+        #main-content.active {
+            display: block;
+            animation: fadeIn 0.9s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.72);
+            padding: 28px;
+            border-radius: 22px;
+            margin-bottom: 26px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            text-align: right;
+            max-height: 55vh;
+            overflow-y: auto;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .admin-trigger {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+            opacity: 0.08;
+            transition: opacity 0.3s;
+            z-index: 5;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-trigger:hover {
+            opacity: 0.9;
+        }
+
+        #admin-panel {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 20;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+
+        #admin-panel.active {
+            display: flex;
+        }
+
+        .admin-card {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 520px;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: right;
+        }
+
+        .admin-card textarea, .admin-card input {
+            width: 100%;
+            margin-bottom: 14px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+    </style>
+</head>
 <body>
-<section class="card" id="login"><div style="font-size:42px">💗💕💗</div><h1>مفاجأة صغيرة ليكي</h1><p>اكتبي كلمة المرور عشان تفتحي الموقع 💞</p>
-<form id="visitorForm"><input id="visitorPass" type="password" placeholder="كلمة المرور" required><button>دخول 💖</button></form>
-<button id="showAdmin">دخول صاحب الموقع 👑</button><form id="adminForm" class="hidden"><input id="adminPass" type="password" placeholder="كلمة مرور الإدارة" required><button>دخول الإدارة</button></form><div id="loginError"></div></section>
-<main class="card" id="app"><div style="font-size:38px">💗💕💖💕💗</div><h1>كل الكلام الحلو هنا ليكي ❤️</h1>
-<section id="visitorView"><h3>رسالة 💌</h3><div id="message" style="white-space:pre-wrap;text-align:right;line-height:2"></div><div id="gallery"></div><p id="songName"></p><audio id="player" controls loop style="width:100%"></audio></section>
-<section id="adminView" class="hidden"><h2>لوحة تحكم صاحب الموقع 👑</h2><textarea id="editMessage" placeholder="اكتب أو عدّل الرسالة هنا"></textarea><button id="saveMessage">حفظ الرسالة 💾</button><p><label>إضافة صور <input id="photos" type="file" accept="image/*" multiple></label></p><p><label>تغيير الأغنية <input id="song" type="file" accept="audio/*"></label></p></section>
-<div id="status"></div><button id="logout">خروج</button><p class="note">الزوار يمكنهم المشاهدة فقط. التعديل والإضافة والحذف متاح لصاحب الموقع بعد تسجيل دخول الإدارة.</p></main>
-<script>
-const $=id=>document.getElementById(id);let isAdmin=false;
-for(let i=0;i<28;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♥','💕','💗','💖'][i%4];h.style.left=Math.random()*100+'%';h.style.fontSize=(18+Math.random()*24)+'px';h.style.animationDuration=(8+Math.random()*9)+'s';h.style.animationDelay=(-Math.random()*15)+'s';document.body.append(h)}
-async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{...(opts.body instanceof FormData?{}:{'Content-Type':'application/json'}),...(opts.headers||{})},credentials:'same-origin'});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'حدث خطأ');return d}
-function showApp(admin){isAdmin=admin;$('login').style.display='none';$('app').style.display='block';$('adminView').classList.toggle('hidden',!admin);$('visitorView').classList.remove('hidden');loadContent()}
-async function loadContent(){try{const c=await api('/api/content');$('message').textContent=c.message||'💗';$('editMessage').value=c.message||'';$('gallery').innerHTML='';(c.photos||[]).forEach(p=>{const wrap=document.createElement('div');const img=document.createElement('img');img.src=p.url;wrap.append(img);if(isAdmin){const b=document.createElement('button');b.textContent='حذف الصورة';b.onclick=()=>deleteFile(p.url);wrap.append(b)}$('gallery').append(wrap)});$('player').src=c.song?.url||'';$('songName').textContent=c.song?'🎵':'';}catch(e){$('status').textContent=e.message}}
-$('visitorForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/visitor-login',{method:'POST',body:JSON.stringify({password:$('visitorPass').value})});showApp(false)}catch(x){$('loginError').textContent=x.message}};
-$('showAdmin').onclick=()=>{$('adminForm').classList.toggle('hidden')};
-$('adminForm').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin-login',{method:'POST',body:JSON.stringify({password:$('adminPass').value})});showApp(true)}catch(x){$('loginError').textContent=x.message}};
-$('saveMessage').onclick=async()=>{try{await api('/api/content/message',{method:'PUT',body:JSON.stringify({message:$('editMessage').value})});$('status').textContent='تم حفظ الرسالة 💗';loadContent()}catch(e){$('status').textContent=e.message}};
-async function uploadFiles(files){if(!files.length)return;const fd=new FormData();files.forEach(f=>fd.append('files',f));try{await api('/api/content/upload',{method:'POST',body:fd});$('status').textContent='تم رفع الملفات بنجاح 💗';loadContent()}catch(e){$('status').textContent=e.message}}
-$('photos').onchange=e=>uploadFiles([...e.target.files]);$('song').onchange=e=>uploadFiles(e.target.files[0]?[e.target.files[0]]:[]);
-async function deleteFile(url){try{await api('/api/content/files/'+encodeURIComponent(url.split('/').pop()),{method:'DELETE'});loadContent()}catch(e){$('status').textContent=e.message}}
-$('logout').onclick=async()=>{await api('/api/logout',{method:'POST'});location.reload()};
-</script></body></html>
+
+    <div class="hearts-container" id="hearts-container"></div>
+
+    <div class="card" id="login-card">
+        <h1>رسالة من أمجد لعام 2027</h1>
+        <input type="password" id="password-input" autocomplete="off">
+        <button onclick="checkPassword()">دخول</button>
+    </div>
+
+    <div id="welcome-screen">أمجد بيرحب بيك ❤️</div>
+
+    <div class="card" id="main-content">
+        <h2 id="display-title" style="margin-bottom: 20px;">إلى مريم</h2>
+        <div class="message-box" id="display-message"></div>
+        <div class="gallery" id="display-gallery"></div>
+    </div>
+
+    <div class="admin-trigger" onclick="openAdmin()" aria-label="lock">🔒</div>
+
+    <div id="admin-panel">
+        <div class="admin-card">
+            <h3 style="margin-bottom: 12px;">لوحة تحكم المالك</h3>
+            <input type="password" id="admin-password" autocomplete="off">
+            <button onclick="verifyAdmin()">تحقق</button>
+
+            <div id="admin-inputs" style="display:none; margin-top: 20px;">
+                <h4 style="margin-bottom: 10px;">تعديل المحتوى</h4>
+                <textarea id="edit-title" rows="1"></textarea>
+                <textarea id="edit-message" rows="8"></textarea>
+                <input type="text" id="edit-gallery">
+                <input type="text" id="edit-audio">
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button onclick="saveChanges()">حفظ التعديلات</button>
+                    <button onclick="closeAdmin()" style="background:gray;">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bg-music" loop></audio>
+
+    <script>
+        const defaultSiteData = {
+            title: "إلى مريم",
+            message: `بطتيييي مريوووم (｡◕‿◕｡)🫣🎀🥹بما اننا داخلين على 2026 حرفيا بجد مبسووووط اووي لانو معايا☺️🙈 احلي واجمل بنوته ف الدنيا ♥️✨ومطلعتش غير بيگي انتي 🥹👫من وســــط ناٱآس🥰🤍 گتيررررره آوووووي گل سنه وانتي جنبي يقلب اخوكي كل سنه وحنا سند لبعض 😍بجد يروما عايز أقولك وجودك في حياتي اكبر من كل السنين اللي عدت 🥹🌚🎀وإنو قلبي بيكبر بيكي 🥺❤ كل يوم ومهما حاولت اكتب أو أعبر عمري ما هو صف إحساسي الحقيقي ❤️‍🔥🎀🥹 دخلين على 2026 أنا 🥹مش شايف في الدنيا حاجة أغلى منك 🥺❤عايزك تفضلي جنبي لأنك مش مجرد صديقه انتي 🧚🏼‍♂️🌏اختي اللي بحبها خالص 🥺🎀عارفه بجد 🥹 بحبك  لانك اجمل☺️👸 حاجه حصلت فحياتي انتي فرحه قلبي وسندي 🫶💞وهفضل جنبك ومعاكي👫🌎 وفضهرك ومقدرش علي🥹👩‍❤️‍👨 غيابك ولا اقدر اعيش من 🫵💞🫶غيرك لانك اختي حقيقي كل حكايتي الحلوة انتي سعادتي 💞🌟وفرحة عمري عمر ما اهتمامي يقل🫂🫀🌎 ليكي ابداً ولو قصرت 🤍✨فحقكك تقوليلي بس ✨🌼ده بيبقى غصب عني بجد يعني انا القي فين زيك 🥹🎀حد بيحبني بصدق من غير اي مصالح وبيعاملني علي اني طفل ثغنن 🥹🎀بتعامليني بحنيه بجد وبتخافي عليا وبجد انتي حد تحفه اووووي. حقيقي🥹🙈انتي مفيش زيك بامانه انسانه كدا حته سكرر 🥹💗ودمك زي العسل  قلبها طيب و عسوله 🥹💗خالص وبتحبي الخير للناس قلبك ميعرفش يعني اي حقد 🥹💗حقيقي انا يبختي بأخت زيك وكمان 🙈🥹مستحيل انسي لما بكون تعبان بتخافي عليا اووي وبتهتمي بيا برغم انتي كمان بتكوني تعبانه بجد رنا يفرح قلبه ينن عيون اخوكي وعايز اقولك ان كل لحظه معاكي🫂♥️ بتعلمني يعني ايه حب🫶💗 حقيقي يعني ايه يكون في حد بيشوفك🥹👩‍❤️‍👨 احسن من الدنيا كلها يعني ايه قلبك يدق لمجرد انك سمعت🥰💗 كلمة من اللي بتحبه انا 👫🌎معاكي عرفت يعني ايه الاهتمام يعني ايه حد يحس 💞🌟بيك من غير ما تتكلم👩‍❤️‍👨🌚 ويعرف وجعك من غير ما تشرح ويعرف فرحتك☺️🌸✨ من مجرد ضحكتك☺️♥️ انتي اللي علمتيني ان الحب مش مجرد كلمه بتتقال الحب هو تفاصيل 🫶💗🤭صغيره اهتمام صباحي رساله بالليل خوف في وقت تعب ضحكه في وقت حزن🥹💘✨بجد انا كل يوم بسأل نفسي هو ان عملت اي فحياتي علشان يبعتلي اخت زيك كدا 🥺🎀بجد انتي غاليه عندي بطريقه غريبه كل سنه ونتي مبسوطه يحته وربنا يحقق كل احلامك كل سنه وحنا 🥹👫🏽مكملين مع بعض كل سنه ونتي اختي اللي بحبها مووت كل سنه ونتي وسط عيلتك مبسوطه كل سنه وربنا 🥺🌼🎀يخلينا لبعض كل سنه ونتي بتحبي ربنااااا عارفه ي مريم بجد انا مش عارف اوصفك ازاي🥺🤭  عشان مفيش ملاك بيتوصف 🙈🥰مهما اتكلمت مش هعرف🫀💞 اوصف نقطه من حبي ليكي انتي💞🌟 كل حياتي ربنا يخليكي 🫂♥️ليا ي اجمل اخت ف العالم وميحرمنيش منك ابدا وبتمنا من ربنا🥰☺️ تبقي ايامك كلها فرح وسعاده ☺️🌸✨ونبقي مع بعض ديما وحبنا لبعض ميقلش ابداا 👫🌎🏡كل سننننننننههههه ونتتتيييييي طيببببببههههه ييييي بنووووتيييي🥹🥰👫🏽`,
+            gallery: [
+                "https://res.cloudinary.com/j4ke2eva/image/upload/f_auto,q_auto/124051",
+                "https://res.cloudinary.com/j4ke2eva/image/upload/f_auto,q_auto/124054"
+            ],
+            audioUrl: "https://www.image2url.com/r2/default/audio/1797540142895-fe50e5dd-b6fa-4e86-8bb6-279d54a5f896.mp3"
+        };
+
+        let siteData = { ...defaultSiteData };
+        const saved = localStorage.getItem('amgad_2027_site_data');
+        if (saved) {
+            try {
+                siteData = { ...defaultSiteData, ...JSON.parse(saved) };
+            } catch (e) {
+                siteData = { ...defaultSiteData };
+            }
+        }
+
+        const container = document.getElementById('hearts-container');
+        function spawnHeart(extraDelay = 0) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-3d';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 1.3 + 1.3) + 'rem';
+            heart.style.animationDuration = (Math.random() * 4 + 4.5) + 's';
+            heart.style.animationDelay = (Math.random() * 3 + extraDelay) + 's';
+            container.appendChild(heart);
+        }
+
+        for (let i = 0; i < 28; i++) {
+            spawnHeart(0);
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            if (input === "1452006") {
+                for (let i = 0; i < 18; i++) {
+                    spawnHeart(0);
+                }
+                document.getElementById('login-card').style.display = 'none';
+
+                const welcome = document.getElementById('welcome-screen');
+                welcome.classList.add('active');
+
+                const audio = document.getElementById('bg-music');
+                if (siteData.audioUrl) {
+                    audio.src = siteData.audioUrl;
+                    audio.play().catch(() => {});
+                }
+
+                renderContent();
+
+                setTimeout(() => {
+                    welcome.classList.remove('active');
+                    document.getElementById('main-content').classList.add('active');
+                }, 2000);
+            } else {
+                alert("رمز الدخول غير صحيح");
+            }
+        }
+
+        function renderContent() {
+            document.getElementById('display-title').innerText = siteData.title;
+            document.getElementById('display-message').innerText = siteData.message;
+
+            const galleryDiv = document.getElementById('display-gallery');
+            galleryDiv.innerHTML = '';
+            (siteData.gallery || []).forEach(url => {
+                const cleanUrl = (url || '').trim();
+                if (cleanUrl) {
+                    const img = document.createElement('img');
+                    img.src = cleanUrl;
+                    img.alt = 'صورة';
+                    galleryDiv.appendChild(img);
+                }
+            });
+        }
+
+        function openAdmin() {
+            document.getElementById('admin-panel').classList.add('active');
+        }
+
+        function closeAdmin() {
+            document.getElementById('admin-panel').classList.remove('active');
+            document.getElementById('admin-inputs').style.display = 'none';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function verifyAdmin() {
+            const pass = document.getElementById('admin-password').value.trim();
+            if (pass === "1452006") {
+                document.getElementById('admin-inputs').style.display = 'block';
+                document.getElementById('edit-title').value = siteData.title;
+                document.getElementById('edit-message').value = siteData.message;
+                document.getElementById('edit-gallery').value = (siteData.gallery || []).join(', ');
+                document.getElementById('edit-audio').value = siteData.audioUrl || '';
+            } else {
+                alert("رمز الإدارة غير صحيح");
+            }
+        }
+
+        function saveChanges() {
+            siteData.title = document.getElementById('edit-title').value;
+            siteData.message = document.getElementById('edit-message').value;
+            siteData.gallery = document.getElementById('edit-gallery').value.split(',').map(s => s.trim()).filter(Boolean);
+            siteData.audioUrl = document.getElementById('edit-audio').value.trim();
+
+            localStorage.setItem('amgad_2027_site_data', JSON.stringify(siteData));
+            renderContent();
+
+            const audio = document.getElementById('bg-music');
+            if (siteData.audioUrl) {
+                audio.src = siteData.audioUrl;
+                audio.play().catch(() => {});
+            }
+
+            closeAdmin();
+            alert("تم حفظ التعديلات بنجاح!");
+        }
+    </script>
+</body>
+</html>
